@@ -1,0 +1,27 @@
+{
+  "name": "bun-hono-drizzle-di",
+  "scripts": {
+    "dev": "bun run --hot src/index.ts",
+    "db:push": "drizzle-kit push",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "bun --env-file=.env.development drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "@hono/zod-validator": "^0.2.0",
+    "drizzle-orm": "^0.45.2",
+    "hono": "^4.12.12",
+    "hono-pino": "^0.10.3",
+    "mysql2": "^3.9.0",
+    "pino": "^10.3.1",
+    "pino-roll": "^1.1.0",
+    "reflect-metadata": "^0.2.1",
+    "tsyringe": "^4.8.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "drizzle-kit": "^0.31.10",
+    "pino-pretty": "^11.2.1"
+  }
+}
