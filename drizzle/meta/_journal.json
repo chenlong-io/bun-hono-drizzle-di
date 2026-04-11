@@ -15,6 +15,13 @@
       "when": 1775871523450,
       "tag": "0001_careless_lizard",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1775872737330,
+      "tag": "0002_lumpy_texas_twister",
+      "breakpoints": true
     }
   ]
 }

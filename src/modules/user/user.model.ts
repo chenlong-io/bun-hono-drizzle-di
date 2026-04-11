@@ -14,7 +14,7 @@ export class UserRepository {
     return results[0] || null;
   }
 
-  async create(data: { name: string; email: string }) {
+  async create(data: { name: string; email: string; password: string }) {
     return await db.insert(users).values(data);
   }
 }

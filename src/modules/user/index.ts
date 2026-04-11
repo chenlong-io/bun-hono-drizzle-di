@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { zValidator } from '@hono/zod-validator';
+import { validator } from '@/middleware/validator.middleware';
 import { container } from 'tsyringe';
 import { createUserSchema } from './validator';
 import { UserController } from './user.controller';
@@ -11,7 +11,7 @@ const userRouter = new Hono<{ Variables: { logger: PinoLogger } }>();
 const userController = container.resolve(UserController);
 
 // 创建用户 - 带有请求体验证
-userRouter.post('/', zValidator('form', createUserSchema), async (c) => {
+userRouter.post('/', validator('form', createUserSchema), async (c) => {
   const data = c.req.valid('form');
   return userController.createUser(c, data);
 });
