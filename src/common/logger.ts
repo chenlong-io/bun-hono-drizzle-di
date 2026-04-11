@@ -4,7 +4,7 @@ const isProd = process.env.NODE_ENV === 'production';
 
 // 创建 Pino 记录器
 export const logger = pino({
-  level: isProd ? 'info' : 'debug',
+  level: isProd ? 'error' : 'debug',
   transport: isProd
     ? {
         targets: [
@@ -17,7 +17,7 @@ export const logger = pino({
               limit: { count: 7 }, // 保留最近 7 个旧日志文件
               mkdir: true,
             },
-            level: 'error', 
+            level: 'error',
           },
           {
             target: 'pino/file', // 生产环境也可以在控制台输出 JSON
